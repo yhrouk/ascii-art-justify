@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	ascii "ascii/functions"
+	jsf "jsf/functions"
 )
 
 var (
@@ -25,14 +25,14 @@ func main() {
 	var alignType string
 	var argIndex int
 
-	if strings.HasPrefix(os.Args[1], "--output=") {
+	if os.Args[1][:9] == "--output=" {
 		FileName = os.Args[1][9:]
 		if FileName == "" || os.Args[1] == "--output" {
 			fmt.Println(errIndex)
 			return
 		}
 		argIndex = 2
-	} else if strings.HasPrefix(os.Args[1], "--align=") {
+	} else if os.Args[1][:8] == "--align=" {
 		alignType = os.Args[1][8:]
 		if alignType == "" || os.Args[1] == "--align" {
 			fmt.Println(errAlign)
@@ -50,14 +50,14 @@ func main() {
 
 	inputString := os.Args[argIndex]
 
-	validArg, hasInvalid := ascii.ValidateInput(inputString)
+	validArg, hasInvalid := jsf.ValidateInput(inputString)
 	if hasInvalid {
 		fmt.Printf("Error: invalid characters: [%s]\n", validArg)
 		return
 	}
 	if validArg == "" {
 		if FileName != "" && inputString == validArg {
-			ascii.FileWriter("")
+			jsf.FileWriter("")
 		}
 		return
 	}
@@ -66,19 +66,19 @@ func main() {
 	var bannerPath string
 
 	if argsLen == argIndex+2 {
-		bannerPath = ascii.GetBannerPath(os.Args[argIndex+1])
+		bannerPath = jsf.GetBannerPath(os.Args[argIndex+1])
 	} else {
-		bannerPath = ascii.GetBannerPath("standard")
+		bannerPath = jsf.GetBannerPath("standard")
 	}
 
-	output := ascii.HandleNewLines(splited, bannerPath)
+	output := jsf.HandleNewLines(splited, bannerPath)
 
-	if FileName != "" && !ascii.CheckFileName(FileName) {
+	if FileName != "" && !jsf.CheckFileName(FileName) {
 		return
 	}
 
 	if FileName != "" {
-		CompleteFileName := ascii.FileWriter(output)
+		CompleteFileName := jsf.FileWriter(output)
 		fmt.Printf("Output written in %s successfully!\n", CompleteFileName)
 		return
 	} else {

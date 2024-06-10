@@ -1,4 +1,4 @@
-package ascii
+package jsf
 
 func Converter(input string, lines []string) [][]string {
 	converted := [][]string{}

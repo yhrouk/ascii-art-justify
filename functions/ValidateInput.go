@@ -1,4 +1,4 @@
-package ascii
+package jsf
 
 func ValidateInput(arg string) (string, bool) {
 	var invalid string
