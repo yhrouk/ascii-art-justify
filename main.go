@@ -25,14 +25,14 @@ func main() {
 	var alignType string
 	var argIndex int
 
-	if os.Args[1][:9] == "--output=" {
+	if strings.HasPrefix(os.Args[1], "--output"){
 		FileName = os.Args[1][9:]
 		if FileName == "" || os.Args[1] == "--output" {
 			fmt.Println(errIndex)
 			return
 		}
 		argIndex = 2
-	} else if os.Args[1][:8] == "--align=" {
+	} else if strings.HasPrefix(os.Args[1],"--align="){
 		alignType = os.Args[1][8:]
 		if alignType == "" || os.Args[1] == "--align" {
 			fmt.Println(errAlign)
@@ -41,6 +41,7 @@ func main() {
 		argIndex = 2
 	} else {
 		argIndex = 1
+
 	}
 
 	if argsLen < argIndex+1 || argsLen > argIndex+2 {
