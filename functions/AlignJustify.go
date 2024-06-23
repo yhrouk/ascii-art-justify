@@ -5,7 +5,6 @@ import (
 )
 
 func AlignJustify(line string, terminalWidth int) string {
-    // If the line length is greater than or equal to the width or contains no spaces, return the line as is
     if len(line) >= terminalWidth || !strings.Contains(line, " ") {
         return line
     }
