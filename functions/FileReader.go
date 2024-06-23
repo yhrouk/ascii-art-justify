@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 package jsf
+=======
+package ascii
+>>>>>>> justify-test
 
 import (
 	"bufio"

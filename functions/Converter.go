@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 package jsf
+=======
+package ascii
+>>>>>>> justify-test
 
 func Converter(input string, lines []string) [][]string {
 	converted := [][]string{}
