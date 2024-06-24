@@ -3,7 +3,6 @@ package ascii
 
 import (
 	"log"
-	"os"
 	"os/exec"
 	"strconv"
 	"strings"
