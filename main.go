@@ -10,15 +10,15 @@ import (
 )
 
 var (
-	IndexError = errors.New("Usage: go run . [OPTION] [STRING] [BANNER]\n\nEX: go run . --output=<fileName.txt> something standard")
-	alignError = errors.New("Usage: go run . [OPTION] [STRING] [BANNER]\n\nExample: go run . --align=right something standard")
+	errIndex = errors.New("usage: go run . [OPTION] [STRING] [BANNER]\n\nEX: go run . --output=<fileName.txt> something standard")
+	errAlign = errors.New("usage: go run . [OPTION] [STRING] [BANNER]\n\nExample: go run . --align=right something standard")
 )
 
 func main() {
 	argsLen := len(os.Args)
 	if argsLen < 2 || argsLen > 4 {
-		fmt.Println(alignError)
-		return 
+		fmt.Println(errAlign)
+		return
 	}
 
 	var FileName string
@@ -28,14 +28,14 @@ func main() {
 	if strings.HasPrefix(os.Args[1], "--output=") {
 		FileName = os.Args[1][9:]
 		if FileName == "" || os.Args[1] == "--output" {
-			fmt.Println(IndexError)
-			return 
+			fmt.Println(errAlign)
+			return
 		}
 		argIndex = 2
 	} else if strings.HasPrefix(os.Args[1], "--align=") {
 		alignType = os.Args[1][8:]
 		if alignType == "" || os.Args[1] == "--align" || !ascii.IsValidAlignType(alignType) {
-			fmt.Println(alignError)
+			fmt.Println(errAlign)
 			return
 		}
 		argIndex = 2
@@ -44,7 +44,7 @@ func main() {
 	}
 
 	if argsLen < argIndex+1 || argsLen > argIndex+2 {
-		fmt.Println(IndexError)
+		fmt.Println(errIndex)
 		return
 	}
 
