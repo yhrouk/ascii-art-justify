@@ -16,35 +16,37 @@ var (
 
 func main() {
 	argsLen := len(os.Args)
-	if argsLen < 2 || argsLen > 4 {
+	if argsLen < 2 || argsLen > 5 {
 		fmt.Println(errAlign)
 		return
 	}
 
 	var FileName string
 	var alignType string
-	var argIndex int
+	argIndex := 1
 
-	if strings.HasPrefix(os.Args[1], "--output=") {
-		FileName = os.Args[1][9:]
-		if FileName == "" || os.Args[1] == "--output" {
-			fmt.Println(errAlign)
-			return
+	for i := 1; i < argsLen; i++ {
+		arg := os.Args[i]
+		if strings.HasPrefix(arg, "--output=") {
+			FileName = arg[9:]
+			if FileName == "" || arg == "--output" {
+				fmt.Println(errIndex)
+				return
+			}
+		} else if strings.HasPrefix(arg, "--align=") {
+			alignType = arg[8:]
+			if alignType == "" || arg == "--align" || !ascii.IsValidAlignType(alignType) {
+				fmt.Println(errAlign)
+				return
+			}
+		} else {
+			argIndex = i
+			break
 		}
-		argIndex = 2
-	} else if strings.HasPrefix(os.Args[1], "--align=") {
-		alignType = os.Args[1][8:]
-		if alignType == "" || os.Args[1] == "--align" || !ascii.IsValidAlignType(alignType) {
-			fmt.Println(errAlign)
-			return
-		}
-		argIndex = 2
-	} else {
-		argIndex = 1
 	}
 
 	if argsLen < argIndex+1 || argsLen > argIndex+2 {
-		fmt.Println(errIndex)
+		fmt.Println(errAlign)
 		return
 	}
 
