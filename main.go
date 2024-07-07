@@ -33,16 +33,26 @@ func main() {
 				fmt.Println(errIndex)
 				return
 			}
+			argIndex++
 		} else if strings.HasPrefix(arg, "--align=") {
 			alignType = arg[8:]
 			if alignType == "" || arg == "--align" || !ascii.IsValidAlignType(alignType) {
 				fmt.Println(errAlign)
 				return
 			}
+			argIndex++
 		} else {
-			argIndex = i
 			break
 		}
+	}
+	
+	if argIndex >= argsLen {
+		if FileName != "" {
+			fmt.Println(errIndex)
+		} else if alignType != "" {
+			fmt.Println(errAlign)
+		}
+		return
 	}
 
 	if argsLen < argIndex+1 || argsLen > argIndex+2 {
