@@ -20,32 +20,37 @@ func main() {
 		fmt.Println(errAlign)
 		return
 	}
-
+	
 	var FileName string
 	var alignType string
 	argIndex := 1
-
-	for i := 1; i < argsLen; i++ {
-		arg := os.Args[i]
-		if strings.HasPrefix(arg, "--output=") {
-			FileName = arg[9:]
-			if FileName == "" || arg == "--output" {
-				fmt.Println(errIndex)
-				return
-			}
-			argIndex++
-		} else if strings.HasPrefix(arg, "--align=") {
-			alignType = arg[8:]
-			if alignType == "" || arg == "--align" || !ascii.IsValidAlignType(alignType) {
-				fmt.Println(errAlign)
-				return
-			}
-			argIndex++
-		} else {
-			break
-		}
-	}
 	
+	for i := 1; i < argsLen; i++ {
+        arg := os.Args[i]
+        if arg == "--output" {
+            fmt.Println(errIndex)
+            return
+        } else if arg == "--align" {
+            fmt.Println(errAlign)
+            return
+        } else if strings.HasPrefix(arg, "--output=") {
+            FileName = arg[9:]
+            if FileName == "" {
+                fmt.Println(errIndex)
+                return
+            }
+            argIndex++
+        } else if strings.HasPrefix(arg, "--align=") {
+            alignType = arg[8:]
+            if alignType == "" || !ascii.IsValidAlignType(alignType) {
+                fmt.Println(errAlign)
+                return
+            }
+            argIndex++
+        } else {
+            break
+        }
+    }
 	if argIndex >= argsLen {
 		if FileName != "" {
 			fmt.Println(errIndex)
